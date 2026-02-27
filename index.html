@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UoD Student Chapter | Team 2025-2026</title>
+    <style>
+        :root {
+            --sky-blue: #00d4ff;
+            --pink: #ff0080;
+            --deep-purple: #7000ff;
+            --blue-role: #00d4ff;
+            --gold: #FFD700;
+            --uod-navy: #003366;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f0f2f5; color: white; overflow-x: hidden; }
+
+        section {
+            min-height: 100vh; width: 100%;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 20px 10px 80px; position: relative;
+            background: #fff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 212, 255, 0.4) 0px, transparent 50%), 
+                radial-gradient(at 100% 0%, rgba(255, 0, 128, 0.3) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(112, 0, 255, 0.4) 0px, transparent 70%),
+                linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1));
+            background-attachment: fixed;
+        }
+
+        .container { width: 100%; max-width: 440px; z-index: 5; }
+
+        /* Header Style - لۆگۆکان تێکەڵ کراون */
+        .header-premium {
+            display: flex; justify-content: space-between; align-items: center;
+            width: 100%; padding: 12px 10px; border-radius: 25px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 51, 102, 0.05); margin-bottom: 25px;
+        }
+        
+        .header-premium img { 
+            height: 45px; 
+            mix-blend-mode: multiply; /* ئەمە وێنە سپییەکە تێکەڵ بە باکگراوەندەکە دەکات */
+            filter: contrast(1.1);
+        }
+
+        .header-premium h1 { 
+            font-size: 16px; font-weight: 900; 
+            background: linear-gradient(90deg, var(--uod-navy), var(--pink), var(--sky-blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px; text-transform: uppercase;
+        }
+
+        .team-year {
+            text-align: center; color: var(--uod-navy); 
+            font-size: 11px; font-weight: 900; 
+            margin-bottom: 20px; letter-spacing: 4px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .row { display: flex; justify-content: center; gap: 7px; margin-bottom: 10px; width: 100%; }
+        
+        .card {
+            position: relative; 
+            width: calc(25% - 7px); 
+            aspect-ratio: 1 / 1;
+            border-radius: 14px; 
+            overflow: hidden; 
+            border: 2px solid white;
+            background: #fff; 
+            box-shadow: 0 6px 15px rgba(0, 51, 102, 0.15);
+            transition: 0.3s ease;
+        }
+        
+        .row-3 .card { width: calc(32% - 8px); } 
+
+        .card img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* نوسینەکان - سێبەری پلەدار */
+        .overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 30px 2px 5px; 
+            background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 45%, transparent 100%);
+            text-align: center;
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+
+        .name { font-weight: 900; font-size: 9.5px; color: #fff; display: block; line-height: 1; margin-bottom: 1px; text-shadow: 0 2px 4px rgba(0,0,0,1); }
+        .role { font-size: 7.5px; color: var(--blue-role); text-transform: uppercase; font-weight: 800; display: block; text-shadow: 0 1px 3px rgba(0,0,0,1); letter-spacing: 0.2px; }
+
+        .pg-label { position: absolute; top: 10px; left: 15px; font-size: 8px; opacity: 0.4; font-weight: bold; color: var(--uod-navy); }
+    </style>
+</head>
+<body>
+
+<div id="uod-root"></div>
+
+<script>
+    const team = [
+        // لاپەڕەی یەکەم (١٤ کەس)
+        {n: "James Haido", r: "Advisor", i: "James.jpg"},
+        {n: "Radhwan ", r: "President", i: "rdwan.PNG"},
+        {n: "Youkhana Zayia", r: "Supervisor", i: "Youkhana.jpg"},
+        
+        {n: "Aya Jotyar", r: "Vice President", i: "Aya Jotya.PNG"},
+        {n: "Hoshyar Khalid", r: "Vice President", i: "Hoshyar Khalid.png"},
+        {n: "zana rajab", r: "Graphic Designer", i: "zana.png"},
+
+        {n: "Lurjan ", r: "Graphic Designer", i: "Lurjan Abdulkareem.JPG"},
+        {n: "Rondik Dizhwar", r: "Graphic Designer", i: "Rondik Dizhwar.PNG"},
+        {n: "Sandra Ashour", r: "Presenter", i: "Sandra Ashour.PNG"},
+        {n: "Fatma Adnan", r: "Presenter", i: "Fatma Adnan.JPG"},
+
+        {n: "Jamal Rasheed", r: "Presenter", i: "Jamal Rasheed.JPG"},
+        {n: "Bnyat Omar", r: "Treasurer", i: "Bnyat Omar.JPG"},
+        {n: "Aya baravan", r: "Treasurer", i: "Aya baravan.JPG"},
+        {n: "Frat Sarbast", r: "Treasurer", i: "Frat Sarbast.JPG"},
+
+        // لاپەڕەی دووەم (١٦ کەس)
+        {n: "Nadia Eesa", r: "Researcher", i: "nadia.PNG"},
+        {n: "Dejeen Taher", r: "Researcher", i: "Dejeen Taher.JPG"},
+        {n: "Birhat Waheed", r: "Researcher", i: "Birhat.PNG"},
+        {n: "Chiya Sagvan", r: "Researcher", i: "chia.PNG"},
+        {n: "Zhehat Mahdi", r: "Researcher", i: "Zhehat.PNG"},
+        {n: "Dara Nawzad", r: "Researcher", i: "Dara.png"},
+        {n: "Sarwin Jamal", r: "Researcher", i: "Sarwin Jamal.PNG"},
+        {n: "Younis Hussein", r: "Organizer", i: "Younis Hussein.JPG"},
+        {n: "Sterin Hussein", r: "Organizer", i: "Sterin Hussein.JPG"},
+        {n: "Dlxosh Chiay", r: "Organizer", i: "Dlxosh.PNG"},
+        {n: "Alla Ghanim", r: "Organizer", i: "Alla.png"},
+        {n: "Aram Muhammed", r: "Videographer", i: "Aram Muhammed.JPG"},
+        {n: "Pawan Ismail", r: "Videographer", i: "uod 1.png"},
+        {n: "Dalya Odesho", r: "Photographer", i: "Dalya.PNG"},
+        {n: "Ali Hikmat", r: "Photographer", i: "uod 1.png"},
+        {n: "daxaz ibrahim", r: "Social Media", i: "Daxaz Ibrahim.JPG"}
+    ];
+
+    function createCard(m) {
+        return `<div class="card"><img src="${m.i}" onerror="this.src='uod 1.png'"><div class="overlay"><span class="name">${m.n}</span><span class="role">${m.r}</span></div></div>`;
+    }
+
+    const app = document.getElementById('uod-root');
+
+    for (let p = 1; p <= 10; p++) {
+        const sec = document.createElement('section');
+        let html = `
+            <div class="pg-label">UoD_DASHBOARD: 0${p}</div>
+            <div class="container">
+                <header class="header-premium">
+                    <img src="uod 1.png" alt="UoD">
+                    <h1>UoD Student Chapter</h1>
+                    <img src="aci.png" alt="ACI">
+                </header>
+                <div class="team-year">TEAM 2025-2026</div>
+        `;
+
+        if (p % 2 !== 0) {
+            // پەیجی یەکەم - ١٤ کەس
+            html += `<div class="row row-3">${createCard(team[0])}${createCard(team[1])}${createCard(team[2])}</div>`;
+            html += `<div class="row row-3">${createCard(team[3])}${createCard(team[4])}${createCard(team[5])}</div>`;
+            html += `<div class="row">${createCard(team[6])}${createCard(team[7])}${createCard(team[8])}${createCard(team[9])}</div>`;
+            html += `<div class="row">${createCard(team[10])}${createCard(team[11])}${createCard(team[12])}${createCard(team[13])}</div>`;
+        } else {
+            // پەیجی دووەم - ١٦ کەس
+            html += `<div class="row">${createCard(team[14])}${createCard(team[15])}${createCard(team[16])}${createCard(team[17])}</div>`;
+            html += `<div class="row">${createCard(team[18])}${createCard(team[19])}${createCard(team[20])}${createCard(team[21])}</div>`;
+            html += `<div class="row">${createCard(team[22])}${createCard(team[23])}${createCard(team[24])}${createCard(team[25])}</div>`;
+            html += `<div class="row">${createCard(team[26])}${createCard(team[27])}${createCard(team[28])}${createCard(team[29])}</div>`;
+        }
+
+        sec.innerHTML = html + `</div></section>`;
+        app.appendChild(sec);
+    }
+</script>
+
+</body>
+</html>
